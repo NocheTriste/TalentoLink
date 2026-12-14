@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titulo %}Candidatos · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Bandeja de candidatos</h1>
+
+<form method="get" class="tarjeta">
+  <div class="filtros">
+    {% include "_formulario.html" with formulario=formulario %}
+  </div>
+  <div class="acciones">
+    <button type="submit">Aplicar filtros</button>
+    <a class="boton secundario" href="{% url 'postulaciones:candidatos' %}">Limpiar</a>
+    <a class="boton secundario" href="{% url 'reportes:exportar_csv' %}">Exportar CSV</a>
+  </div>
+</form>
+
+<p><strong>{{ total_resultados }}</strong> candidato{{ total_resultados|pluralize }}
+encontrado{{ total_resultados|pluralize }}. Tiempo de consulta: {{ milisegundos }} ms.</p>
+
+<div class="tarjeta tabla-envoltura">
+  <table>
+    <thead>
+      <tr><th>Radicado</th><th>Candidato</th><th>Vacante</th><th>Exp.</th>
+      <th>Estudios</th><th>Ciudad</th><th>Aspiración</th><th>Estado</th><th>Ajuste</th></tr>
+    </thead>
+    <tbody>
+      {% for candidato in candidatos %}
+        <tr>
+          <td><a href="{% url 'postulaciones:candidato' candidato.pk %}">{{ candidato.radicado }}</a></td>
+          <td>{{ candidato.nombre_completo }}</td>
+          <td>{{ candidato.vacante.titulo }}</td>
+          <td>{{ candidato.anios_experiencia }}</td>
+          <td>{{ candidato.get_nivel_estudios_display }}</td>
+          <td>{{ candidato.ciudad }}</td>
+          <td>{{ candidato.aspiracion_salarial|default:"—" }}</td>
+          <td><span class="etiqueta {{ candidato.estado }}">{{ candidato.get_estado_display }}</span></td>
+          <td>{% if candidato.cumple_requisitos %}Cumple{% else %}No cumple{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="9">Ningún candidato coincide con los filtros aplicados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if page_obj.has_other_pages %}
+  <div class="paginacion">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+    <span>Página {{ page_obj.number }} de {{ paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+  </div>
+{% endif %}
+{% endblock %}

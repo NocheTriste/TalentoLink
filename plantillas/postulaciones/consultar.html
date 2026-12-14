@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Consultar mi proceso · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Consultar mi proceso</h1>
+<form class="tarjeta" method="post" novalidate>
+  {% csrf_token %}
+  {% include "_formulario.html" with formulario=form %}
+  <button type="submit">Consultar</button>
+</form>
+
+{% if postulacion %}
+  <div class="tarjeta">
+    <h2>{{ postulacion.vacante.titulo }}</h2>
+    <p>{{ postulacion.vacante.empresa.nombre }} · Radicado {{ postulacion.radicado }}</p>
+    <p>Estado actual:
+      <span class="etiqueta {{ postulacion.estado }}">{{ postulacion.get_estado_display }}</span></p>
+    <p>Postulación enviada el {{ postulacion.creado_en|date:"d/m/Y" }}.</p>
+    {% if entrevista %}
+      <h3>Entrevista</h3>
+      <p>{{ entrevista.fecha_local|date:"l d/m/Y" }} a las
+      {{ entrevista.fecha_local|time:"h:i A" }} (hora de Colombia)</p>
+      <p>Lugar: {{ entrevista.lugar }} ({{ entrevista.get_modalidad_display }})</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Notificaciones · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Notificaciones por correo</h1>
+<p>Registro de los mensajes generados automáticamente por la plataforma. En el entorno
+de desarrollo el correo se escribe en la consola del servidor; en producción se envía
+con un servicio transaccional.</p>
+<div class="tarjeta tabla-envoltura">
+  <table>
+    <thead><tr><th>Fecha</th><th>Tipo</th><th>Destinatario</th><th>Asunto</th><th>Envío</th></tr></thead>
+    <tbody>
+      {% for notificacion in notificaciones %}
+        <tr>
+          <td>{{ notificacion.creado_en|date:"d/m/Y H:i" }}</td>
+          <td>{{ notificacion.get_tipo_display }}</td>
+          <td>{{ notificacion.destinatario }}</td>
+          <td>{{ notificacion.asunto }}</td>
+          <td>{% if notificacion.enviado %}Enviado{% else %}Pendiente{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5">Aún no se han generado notificaciones.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

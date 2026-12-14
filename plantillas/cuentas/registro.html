@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar empresa · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Registrar empresa</h1>
+<p>Cree la cuenta de su empresa y el usuario administrador. La contraseña debe tener al
+menos 8 caracteres y combinar letras y números.</p>
+<form class="tarjeta" method="post" novalidate>
+  {% csrf_token %}
+  {% include "_formulario.html" with formulario=form %}
+  <button type="submit">Registrar empresa</button>
+</form>
+<p>¿Ya tiene cuenta? <a href="{% url 'cuentas:ingresar' %}">Ingrese aquí</a>.</p>
+{% endblock %}

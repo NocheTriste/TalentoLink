@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Postulación enviada · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>¡Su postulación quedó registrada!</h1>
+<div class="tarjeta">
+  <p>Número de radicado:</p>
+  <p class="indicador"><span class="numero">{{ postulacion.radicado }}</span></p>
+  <p>Vacante: <strong>{{ postulacion.vacante.titulo }}</strong> en
+  {{ postulacion.vacante.empresa.nombre }}.</p>
+  <p>Guarde este número: con él y con su documento podrá consultar el avance de su
+  proceso en cualquier momento.</p>
+  <p>Enviamos la confirmación al correo {{ postulacion.correo }}.</p>
+  <p class="acciones">
+    <a class="boton" href="{% url 'postulaciones:consultar' %}">Consultar mi proceso</a>
+    <a class="boton secundario" href="{% url 'portal:ofertas' %}">Ver más ofertas</a>
+  </p>
+</div>
+{% endblock %}

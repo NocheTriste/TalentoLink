@@ -1,0 +1,51 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}TalentoLink{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/talentolink.css' %}">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="{% url 'portal:inicio' %}">TalentoLink</a>
+  <nav class="menu">
+    {% if user.is_authenticated %}
+      <a href="{% url 'cuentas:panel' %}">Panel</a>
+      <a href="{% url 'vacantes:lista' %}">Vacantes</a>
+      <a href="{% url 'postulaciones:candidatos' %}">Candidatos</a>
+      <a href="{% url 'postulaciones:notificaciones' %}">Notificaciones</a>
+      <a href="{% url 'reportes:reportes' %}">Reportes</a>
+      {% if user.es_administrador %}
+        <a href="{% url 'cuentas:usuarios' %}">Usuarios</a>
+        <a href="{% url 'cuentas:empresa' %}">Empresa</a>
+      {% endif %}
+      <form method="post" action="{% url 'cuentas:salir' %}" class="en-linea">
+        {% csrf_token %}<button class="boton-texto" type="submit">Salir</button>
+      </form>
+    {% else %}
+      <a href="{% url 'portal:ofertas' %}">Ofertas</a>
+      <a href="{% url 'postulaciones:consultar' %}">Consultar mi proceso</a>
+      <a href="{% url 'cuentas:ingresar' %}">Ingresar</a>
+      <a class="boton" href="{% url 'cuentas:registrar' %}">Registrar empresa</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="contenido">
+  {% if messages %}
+    <ul class="avisos">
+      {% for mensaje in messages %}
+        <li class="aviso {{ mensaje.tags }}">{{ mensaje }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% block contenido %}{% endblock %}
+</main>
+
+<footer class="pie">
+  <p>{{ nombre_plataforma }} · Prototipo académico · Corporación Universitaria Iberoamericana</p>
+  <p>Tratamiento de datos personales conforme a la Ley 1581 de 2012 · Política versión {{ politica_version }}</p>
+</footer>
+</body>
+</html>

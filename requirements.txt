@@ -1,0 +1,4 @@
+# Dependencias de TalentoLink
+Django==5.2.*          # marco de trabajo web (incluye el ORM y el sistema de plantillas)
+# Dependencias usadas solo durante las pruebas y la captura de pantallazos
+playwright==1.63.*     # pruebas de interfaz y capturas automatizadas

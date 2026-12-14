@@ -1,0 +1,107 @@
+/* Hoja de estilos de TalentoLink.
+   Diseño adaptable desde 390 px de ancho (RNF05). */
+
+:root {
+  --azul: #12395c;
+  --azul-claro: #1d6fa5;
+  --verde: #17795e;
+  --rojo: #b3261e;
+  --gris: #f2f4f7;
+  --borde: #d6dbe1;
+  --texto: #1f2933;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--texto);
+  background: #fff;
+  line-height: 1.5;
+}
+
+/* ---------------------------- Encabezado ---------------------------- */
+.barra {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
+  background: var(--azul); color: #fff; padding: .75rem 1.25rem;
+}
+.marca { font-weight: 700; font-size: 1.25rem; color: #fff; text-decoration: none; }
+.menu { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: .9rem; margin-left: auto; align-items: center; }
+.menu a { color: #e8eef4; text-decoration: none; font-size: .92rem; white-space: nowrap; }
+.menu a:hover { color: #fff; text-decoration: underline; }
+.en-linea { display: inline; margin: 0; }
+.boton-texto { background: none; border: 0; color: #e8eef4; cursor: pointer; font-size: .92rem; }
+
+/* ----------------------------- Contenido ---------------------------- */
+.contenido { max-width: 1060px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+h1 { font-size: 1.6rem; margin: .2rem 0 1rem; }
+h2 { font-size: 1.2rem; margin-top: 1.75rem; }
+a { color: var(--azul-claro); }
+
+.tarjeta {
+  border: 1px solid var(--borde); border-radius: 10px;
+  padding: 1rem 1.15rem; margin-bottom: 1rem; background: #fff;
+}
+.rejilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.indicador { text-align: center; }
+.indicador .numero { font-size: 2rem; font-weight: 700; color: var(--azul); display: block; }
+.etiqueta { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; background: var(--gris); }
+.etiqueta.ABIERTA, .etiqueta.CONTRATADO { background: #dff1e9; color: var(--verde); }
+.etiqueta.PAUSADA, .etiqueta.EN_REVISION { background: #fdf2d7; color: #8a6100; }
+.etiqueta.CERRADA, .etiqueta.DESCARTADO { background: #fbe3e1; color: var(--rojo); }
+.etiqueta.ENTREVISTA { background: #e1ecfb; color: var(--azul-claro); }
+
+/* ----------------------------- Formularios -------------------------- */
+.campo { margin-bottom: .9rem; }
+.campo label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .25rem; }
+.control, select, input[type=text], input[type=email], input[type=password],
+input[type=number], input[type=file], input[type=datetime-local], textarea {
+  width: 100%; padding: .55rem .65rem; border: 1px solid var(--borde);
+  border-radius: 7px; font: inherit; background: #fff;
+}
+input[type=checkbox] { width: auto; margin-right: .4rem; }
+.campo.con-error .control { border-color: var(--rojo); }
+.error { color: var(--rojo); display: block; font-size: .83rem; }
+.ayuda { color: #5b6b7b; display: block; font-size: .82rem; }
+.errores { background: #fbe3e1; border: 1px solid var(--rojo); border-radius: 8px;
+  color: var(--rojo); padding: .6rem 1.2rem; list-style: disc; }
+
+.boton, button[type=submit] {
+  display: inline-block; background: var(--azul-claro); color: #fff;
+  border: 0; border-radius: 7px; padding: .55rem 1.1rem; cursor: pointer;
+  font: inherit; text-decoration: none;
+}
+.boton.secundario { background: var(--gris); color: var(--azul); }
+.boton.peligro { background: var(--rojo); }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+/* ------------------------------- Tablas ----------------------------- */
+.tabla-envoltura { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--borde); }
+th { background: var(--gris); font-size: .85rem; }
+
+/* ------------------------------ Avisos ------------------------------ */
+.avisos { list-style: none; padding: 0; }
+.aviso { padding: .65rem .9rem; border-radius: 8px; margin-bottom: .5rem; background: var(--gris); }
+.aviso.success { background: #dff1e9; }
+.aviso.error { background: #fbe3e1; }
+.aviso.info { background: #e1ecfb; }
+
+/* ------------------------------- Barras ----------------------------- */
+.barra-dato { background: var(--gris); border-radius: 999px; height: 10px; overflow: hidden; }
+.barra-dato span { display: block; height: 100%; background: var(--azul-claro); }
+
+.pie { border-top: 1px solid var(--borde); padding: 1.2rem; text-align: center;
+  font-size: .82rem; color: #5b6b7b; }
+.filtros { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.dos-columnas { display: grid; gap: 1.25rem; grid-template-columns: 2fr 1fr; align-items: start; }
+.paginacion { display: flex; gap: .75rem; justify-content: center; margin-top: 1rem; }
+
+@media (max-width: 760px) {
+  .dos-columnas { grid-template-columns: 1fr; }
+  .barra { padding: .6rem .9rem; }
+  .contenido { padding: 1rem .9rem 2.5rem; }
+  h1 { font-size: 1.35rem; }
+}

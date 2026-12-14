@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Ofertas de empleo · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Ofertas de empleo</h1>
+
+<form method="get" class="tarjeta filtros">
+  <div class="campo">
+    <label for="q">Cargo o palabra clave</label>
+    <input class="control" type="text" id="q" name="q" value="{{ q }}">
+  </div>
+  <div class="campo">
+    <label for="ciudad">Ciudad</label>
+    <input class="control" type="text" id="ciudad" name="ciudad" value="{{ ciudad }}">
+  </div>
+  <div class="campo acciones">
+    <button type="submit">Buscar</button>
+    <a class="boton secundario" href="{% url 'portal:ofertas' %}">Limpiar</a>
+  </div>
+</form>
+
+<p>{{ paginator.count }} oferta{{ paginator.count|pluralize }} disponible{{ paginator.count|pluralize }}.</p>
+
+{% for oferta in ofertas %}
+  <article class="tarjeta">
+    <h2><a href="{{ oferta.get_absolute_url }}">{{ oferta.titulo }}</a></h2>
+    <p>{{ oferta.empresa.nombre }} · {{ oferta.ciudad }} · {{ oferta.get_modalidad_display }}</p>
+    <p>{{ oferta.rango_salarial }} · {{ oferta.get_tipo_contrato_display }}</p>
+    <p>Experiencia mínima: {{ oferta.experiencia_minima }} año{{ oferta.experiencia_minima|pluralize }} ·
+       Estudios: {{ oferta.get_nivel_estudios_display }}</p>
+    <a class="boton" href="{{ oferta.get_absolute_url }}">Ver y postularme</a>
+  </article>
+{% empty %}
+  <p class="tarjeta">No hay ofertas que coincidan con la búsqueda.</p>
+{% endfor %}
+
+{% if page_obj.has_other_pages %}
+  <div class="paginacion">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&q={{ q }}">Anterior</a>{% endif %}
+    <span>Página {{ page_obj.number }} de {{ paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&q={{ q }}">Siguiente</a>{% endif %}
+  </div>
+{% endif %}
+{% endblock %}

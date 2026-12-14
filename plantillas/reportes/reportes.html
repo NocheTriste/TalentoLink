@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Reportes del proceso de selección</h1>
+
+<div class="rejilla">
+  <div class="tarjeta indicador"><span class="numero">{{ total_vacantes }}</span>Vacantes publicadas</div>
+  <div class="tarjeta indicador"><span class="numero">{{ total_postulaciones }}</span>Postulaciones recibidas</div>
+  <div class="tarjeta indicador">
+    <span class="numero">{% if promedio_primera_respuesta %}{{ promedio_primera_respuesta }}{% else %}—{% endif %}</span>
+    Días promedio de primera respuesta
+  </div>
+  <div class="tarjeta indicador">
+    <span class="numero">{% if promedio_cierre %}{{ promedio_cierre }}{% else %}—{% endif %}</span>
+    Días promedio de cierre de vacantes
+  </div>
+  <div class="tarjeta indicador"><span class="numero">{{ tasa_autorizacion }} %</span>
+    Postulaciones con autorización de datos</div>
+</div>
+
+<h2>Postulaciones por vacante</h2>
+<div class="tarjeta tabla-envoltura">
+  <table>
+    <thead><tr><th>Vacante</th><th>Estado</th><th>Postulaciones</th><th>En entrevista</th>
+    <th>Contratados</th><th>Días abierta</th></tr></thead>
+    <tbody>
+      {% for vacante in por_vacante %}
+        <tr>
+          <td>{{ vacante.titulo }}</td>
+          <td><span class="etiqueta {{ vacante.estado }}">{{ vacante.get_estado_display }}</span></td>
+          <td>{{ vacante.total }}</td>
+          <td>{{ vacante.en_entrevista }}</td>
+          <td>{{ vacante.contratados }}</td>
+          <td>{{ vacante.dias_abierta }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">Sin datos para mostrar.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Distribución de candidatos por estado</h2>
+<div class="tarjeta">
+  {% for fila in distribucion %}
+    <p>{{ fila.estado }}: <strong>{{ fila.total }}</strong> ({{ fila.porcentaje }} %)</p>
+    <div class="barra-dato"><span style="width: {{ fila.porcentaje }}%"></span></div>
+  {% endfor %}
+</div>
+
+<p class="acciones">
+  <a class="boton" href="{% url 'reportes:exportar_csv' %}">Descargar reporte en CSV</a>
+</p>
+{% endblock %}

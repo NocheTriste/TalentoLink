@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Datos de la empresa · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Datos de la empresa</h1>
+<div class="dos-columnas">
+  <form class="tarjeta" method="post" novalidate>
+    {% csrf_token %}
+    {% include "_formulario.html" with formulario=form %}
+    <button type="submit">Guardar cambios</button>
+  </form>
+  <aside class="tarjeta">
+    <h2>Herramientas del prototipo</h2>
+    <p>Para verificar el RNF01 se puede cargar un lote de hojas de vida de prueba desde
+    la consola del servidor:</p>
+    <pre>python manage.py cargar_prueba --cantidad 1000</pre>
+    <p>Luego vuelva a la bandeja de candidatos y aplique un filtro: la pantalla muestra
+    el tiempo que tardó la consulta.</p>
+    <h2>Suscripción</h2>
+    <p>Empresa activa desde {{ empresa.creado_en|date:"d/m/Y" }}.</p>
+    <p>Postulaciones acumuladas: {{ empresa.total_postulaciones }}.</p>
+  </aside>
+</div>
+{% endblock %}

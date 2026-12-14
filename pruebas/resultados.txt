@@ -1,0 +1,119 @@
+Found 49 test(s).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Operations to perform:
+  Synchronize unmigrated apps: humanize, messages, nucleo, staticfiles
+  Apply all migrations: admin, auth, contenttypes, cuentas, postulaciones, sessions, vacantes
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying cuentas.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying vacantes.0001_initial... OK
+  Applying postulaciones.0001_initial... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_cp09_bloqueo_tras_cinco_intentos_fallidos (pruebas.test_cuentas.PruebasIngreso.test_cp09_bloqueo_tras_cinco_intentos_fallidos)
+CP09: al quinto intento fallido la cuenta se bloquea temporalmente. ... ok
+test_cp10_inicio_de_sesion_del_administrador (pruebas.test_cuentas.PruebasIngreso.test_cp10_inicio_de_sesion_del_administrador)
+CP10: el administrador ingresa y llega al panel de su empresa. ... ok
+test_cp21_la_sesion_expira_a_los_treinta_minutos (pruebas.test_cuentas.PruebasIngreso.test_cp21_la_sesion_expira_a_los_treinta_minutos)
+CP21: la configuración cierra la sesión por inactividad (RNF02). ... ok
+test_ingreso_correcto_reinicia_el_contador (pruebas.test_cuentas.PruebasIngreso.test_ingreso_correcto_reinicia_el_contador)
+El contador de intentos vuelve a cero después de un ingreso válido. ... ok
+test_cp01_registro_de_empresa_e_inicio_de_sesion (pruebas.test_cuentas.PruebasRegistro.test_cp01_registro_de_empresa_e_inicio_de_sesion)
+CP01: la empresa queda creada con su administrador y sesión activa. ... ok
+test_cp02_registro_rechaza_contrasena_debil (pruebas.test_cuentas.PruebasRegistro.test_cp02_registro_rechaza_contrasena_debil)
+CP02: una contraseña corta o sin números no se acepta. ... ok
+test_cp15_reclutador_no_accede_a_usuarios_ni_crea_vacantes (pruebas.test_cuentas.PruebasRoles.test_cp15_reclutador_no_accede_a_usuarios_ni_crea_vacantes) ... ok
+test_el_administrador_crea_reclutadores (pruebas.test_cuentas.PruebasRoles.test_el_administrador_crea_reclutadores)
+RF03: el administrador agrega usuarios a su empresa. ... ok
+test_el_administrador_quita_el_acceso (pruebas.test_cuentas.PruebasRoles.test_el_administrador_quita_el_acceso)
+RF03: desactivar un usuario impide que vuelva a ingresar. ... ok
+test_el_reclutador_si_gestiona_candidatos (pruebas.test_cuentas.PruebasRoles.test_el_reclutador_si_gestiona_candidatos) ... ok
+test_cp11_filtros_por_experiencia_y_estudios (pruebas.test_postulaciones.PruebasBandeja.test_cp11_filtros_por_experiencia_y_estudios)
+CP11: solo aparecen los candidatos que cumplen los dos filtros. ... ok
+test_el_filtro_de_estudios_incluye_los_niveles_superiores (pruebas.test_postulaciones.PruebasBandeja.test_el_filtro_de_estudios_incluye_los_niveles_superiores)
+Un aspirante con posgrado cumple un requisito de nivel profesional. ... ok
+test_filtros_por_ciudad_estado_y_aspiracion (pruebas.test_postulaciones.PruebasBandeja.test_filtros_por_ciudad_estado_y_aspiracion) ... ok
+test_la_verificacion_de_ajuste_al_perfil (pruebas.test_postulaciones.PruebasBandeja.test_la_verificacion_de_ajuste_al_perfil)
+RF09: el detalle indica si el aspirante cumple los requisitos. ... ok
+test_un_usuario_no_ve_candidatos_de_otra_empresa (pruebas.test_postulaciones.PruebasBandeja.test_un_usuario_no_ve_candidatos_de_otra_empresa)
+RNF02: cada empresa solo accede a su propia información. ... ok
+test_cp12_cambio_a_entrevista_registra_historial_y_notifica (pruebas.test_postulaciones.PruebasEstadosYEntrevista.test_cp12_cambio_a_entrevista_registra_historial_y_notifica)
+CP12: la entrevista deja historial, notificación y correo. ... ok
+test_cp13_el_aspirante_consulta_su_proceso_con_la_fecha_correcta (pruebas.test_postulaciones.PruebasEstadosYEntrevista.test_cp13_el_aspirante_consulta_su_proceso_con_la_fecha_correcta)
+CP13: la fecha mostrada coincide con la agendada (hora local). ... ok
+test_cp22_la_consulta_exige_radicado_y_documento_correctos (pruebas.test_postulaciones.PruebasEstadosYEntrevista.test_cp22_la_consulta_exige_radicado_y_documento_correctos)
+CP22: con datos que no coinciden no se revela información. ... ok
+test_el_cambio_de_estado_queda_en_el_historial_con_la_nota (pruebas.test_postulaciones.PruebasEstadosYEntrevista.test_el_cambio_de_estado_queda_en_el_historial_con_la_nota) ... ok
+test_las_notificaciones_aparecen_en_su_modulo (pruebas.test_postulaciones.PruebasEstadosYEntrevista.test_las_notificaciones_aparecen_en_su_modulo)
+RF12: el módulo Notificaciones muestra los correos generados. ... ok
+test_no_se_agenda_una_entrevista_en_el_pasado (pruebas.test_postulaciones.PruebasEstadosYEntrevista.test_no_se_agenda_una_entrevista_en_el_pasado) ... ok
+test_no_se_repite_el_mismo_estado (pruebas.test_postulaciones.PruebasEstadosYEntrevista.test_no_se_repite_el_mismo_estado) ... ok
+test_cp18_los_datos_se_conservan_al_reabrir_la_conexion (pruebas.test_postulaciones.PruebasPersistencia.test_cp18_los_datos_se_conservan_al_reabrir_la_conexion)
+CP18: tras cerrar la conexión los registros siguen disponibles. ... ok
+test_cp05_postulacion_sin_autorizacion_es_rechazada (pruebas.test_postulaciones.PruebasPostulacion.test_cp05_postulacion_sin_autorizacion_es_rechazada)
+CP05: sin autorización de datos la postulación no se guarda. ... ok
+test_cp06_archivo_que_no_es_pdf_es_rechazado (pruebas.test_postulaciones.PruebasPostulacion.test_cp06_archivo_que_no_es_pdf_es_rechazado)
+CP06: se rechaza por extensión, por firma interna y por tamaño. ... ok
+test_cp07_postulacion_valida_genera_radicado (pruebas.test_postulaciones.PruebasPostulacion.test_cp07_postulacion_valida_genera_radicado)
+CP07: la postulación correcta queda radicada y notificada. ... ok
+test_cp08_postulacion_duplicada_es_rechazada (pruebas.test_postulaciones.PruebasPostulacion.test_cp08_postulacion_duplicada_es_rechazada)
+CP08: el mismo documento no se postula dos veces a una vacante. ... ok
+test_el_mismo_documento_si_puede_postularse_a_otra_vacante (pruebas.test_postulaciones.PruebasPostulacion.test_el_mismo_documento_si_puede_postularse_a_otra_vacante) ... ok
+test_la_autorizacion_queda_registrada_con_fecha_y_version (pruebas.test_postulaciones.PruebasPostulacion.test_la_autorizacion_queda_registrada_con_fecha_y_version)
+RF07 y RNF04: se guarda la fecha y la versión de la política. ... ok
+test_no_se_puede_postular_a_una_vacante_pausada (pruebas.test_postulaciones.PruebasPostulacion.test_no_se_puede_postular_a_una_vacante_pausada)
+CP14: el formulario de una vacante pausada no acepta datos. ... ok
+test_cp16_los_filtros_responden_en_menos_de_tres_segundos (pruebas.test_postulaciones.PruebasRendimiento.test_cp16_los_filtros_responden_en_menos_de_tres_segundos)
+CP16: el filtro sobre 1.000 hojas de vida cumple el RNF01. ... ok
+test_la_bandeja_pagina_los_resultados (pruebas.test_postulaciones.PruebasRendimiento.test_la_bandeja_pagina_los_resultados)
+La bandeja no descarga las 1.000 filas en una sola página. ... ok
+test_cp19_las_pantallas_privadas_responden_correctamente (pruebas.test_reportes.PruebasRecorrido.test_cp19_las_pantallas_privadas_responden_correctamente) ... ok
+test_cp19_las_pantallas_publicas_responden_correctamente (pruebas.test_reportes.PruebasRecorrido.test_cp19_las_pantallas_publicas_responden_correctamente) ... ok
+test_el_recorrido_del_aspirante_de_principio_a_fin (pruebas.test_reportes.PruebasRecorrido.test_el_recorrido_del_aspirante_de_principio_a_fin)
+Postularse, ser movido a entrevista y consultar el radicado. ... ok
+test_las_pantallas_privadas_exigen_sesion (pruebas.test_reportes.PruebasRecorrido.test_las_pantallas_privadas_exigen_sesion) ... ok
+test_cp17_postulaciones_por_vacante_y_tiempos_promedio (pruebas.test_reportes.PruebasReportes.test_cp17_postulaciones_por_vacante_y_tiempos_promedio)
+CP17: el reporte agrupa por vacante y promedia los tiempos. ... ok
+test_cp20_exportacion_a_csv (pruebas.test_reportes.PruebasReportes.test_cp20_exportacion_a_csv)
+CP20: el CSV incluye el encabezado y una fila por postulación. ... ok
+test_el_reporte_de_una_empresa_no_incluye_datos_de_otra (pruebas.test_reportes.PruebasReportes.test_el_reporte_de_una_empresa_no_incluye_datos_de_otra) ... ok
+test_la_distribucion_por_estado_suma_el_total (pruebas.test_reportes.PruebasReportes.test_la_distribucion_por_estado_suma_el_total) ... ok
+test_la_pantalla_de_reportes_muestra_los_indicadores (pruebas.test_reportes.PruebasReportes.test_la_pantalla_de_reportes_muestra_los_indicadores) ... ok
+test_al_cerrar_la_vacante_se_registra_la_fecha (pruebas.test_vacantes.PruebasEstadosVacante.test_al_cerrar_la_vacante_se_registra_la_fecha) ... ok
+test_cp14_vacante_pausada_deja_de_aparecer_en_el_portal (pruebas.test_vacantes.PruebasEstadosVacante.test_cp14_vacante_pausada_deja_de_aparecer_en_el_portal)
+CP14: al pausar la vacante desaparece del portal y da 404. ... ok
+test_el_enlace_propio_de_cada_vacante_es_unico (pruebas.test_vacantes.PruebasEstadosVacante.test_el_enlace_propio_de_cada_vacante_es_unico)
+RF05: dos vacantes con el mismo título reciben enlaces distintos. ... ok
+test_la_vacante_se_reanuda_y_vuelve_a_ser_visible (pruebas.test_vacantes.PruebasEstadosVacante.test_la_vacante_se_reanuda_y_vuelve_a_ser_visible) ... ok
+test_una_accion_desconocida_no_se_ejecuta (pruebas.test_vacantes.PruebasEstadosVacante.test_una_accion_desconocida_no_se_ejecuta) ... ok
+test_cp03_la_vacante_publicada_aparece_en_el_portal (pruebas.test_vacantes.PruebasPublicacion.test_cp03_la_vacante_publicada_aparece_en_el_portal)
+CP03: una vacante nueva queda visible en el portal público. ... ok
+test_cp04_salario_minimo_mayor_que_maximo_es_rechazado (pruebas.test_vacantes.PruebasPublicacion.test_cp04_salario_minimo_mayor_que_maximo_es_rechazado)
+CP04: el rango salarial incoherente no se guarda. ... ok
+test_la_validacion_del_salario_tambien_opera_en_el_modelo (pruebas.test_vacantes.PruebasPublicacion.test_la_validacion_del_salario_tambien_opera_en_el_modelo)
+La regla vive en el modelo, de modo que aplica en cualquier capa. ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 5.908s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

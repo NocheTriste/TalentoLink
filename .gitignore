@@ -1,0 +1,16 @@
+# Entorno
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Base de datos y archivos cargados
+db.sqlite3
+medios/hojas_de_vida/
+estaticos_recolectados/
+
+# Herramientas
+.vscode/
+.idea/
+.DS_Store
+*.log

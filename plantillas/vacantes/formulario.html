@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}{% if form.instance.pk %}Editar{% else %}Publicar{% endif %} vacante · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>{% if form.instance.pk %}Editar vacante{% else %}Publicar vacante{% endif %}</h1>
+<form class="tarjeta" method="post" novalidate>
+  {% csrf_token %}
+  {% include "_formulario.html" with formulario=form %}
+  <button type="submit">{% if form.instance.pk %}Guardar cambios{% else %}Publicar{% endif %}</button>
+  <a class="boton secundario" href="{% url 'vacantes:lista' %}">Cancelar</a>
+</form>
+{% endblock %}

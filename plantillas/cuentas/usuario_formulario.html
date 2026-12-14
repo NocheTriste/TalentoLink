@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo usuario · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Agregar usuario</h1>
+<form class="tarjeta" method="post" novalidate>
+  {% csrf_token %}
+  {% include "_formulario.html" with formulario=form %}
+  <button type="submit">Guardar usuario</button>
+  <a class="boton secundario" href="{% url 'cuentas:usuarios' %}">Cancelar</a>
+</form>
+{% endblock %}

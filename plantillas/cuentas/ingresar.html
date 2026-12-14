@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Ingresar · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Ingresar</h1>
+<form class="tarjeta" method="post" novalidate>
+  {% csrf_token %}
+  {% include "_formulario.html" with formulario=form %}
+  <button type="submit">Ingresar</button>
+</form>
+<p>Después de cinco intentos fallidos la cuenta se bloquea temporalmente por seguridad.</p>
+{% endblock %}

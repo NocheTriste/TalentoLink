@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block titulo %}{{ candidato.nombre_completo }} · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>{{ candidato.nombre_completo }}</h1>
+<p>Radicado {{ candidato.radicado }} ·
+<span class="etiqueta {{ candidato.estado }}">{{ candidato.get_estado_display }}</span></p>
+
+<div class="dos-columnas">
+  <div>
+    <div class="tarjeta">
+      <h2>Datos del aspirante</h2>
+      <ul>
+        <li>Documento: {{ candidato.get_tipo_documento_display }} {{ candidato.documento }}</li>
+        <li>Correo: {{ candidato.correo }}</li>
+        <li>Teléfono: {{ candidato.telefono }}</li>
+        <li>Ciudad: {{ candidato.ciudad }}</li>
+        <li>Experiencia: {{ candidato.anios_experiencia }} año{{ candidato.anios_experiencia|pluralize }}</li>
+        <li>Estudios: {{ candidato.get_nivel_estudios_display }}</li>
+        <li>Aspiración salarial: {{ candidato.aspiracion_salarial|default:"No indicada" }}</li>
+        <li>Vacante: {{ candidato.vacante.titulo }} ({{ candidato.vacante.ciudad }})</li>
+        <li>Autorización de datos: {% if candidato.autoriza_datos %}Sí,
+          el {{ candidato.fecha_autorizacion|date:"d/m/Y H:i" }} (política {{ candidato.politica_version }})
+          {% else %}No{% endif %}</li>
+      </ul>
+      <p><strong>Ajuste al perfil:</strong>
+        {% if candidato.cumple_requisitos %}Cumple los requisitos publicados.
+        {% else %}No cumple la experiencia o el nivel de estudios solicitado.{% endif %}</p>
+      <p class="acciones">
+        <a class="boton" href="{{ candidato.hoja_de_vida.url }}" target="_blank" rel="noopener">
+          Abrir hoja de vida (PDF)</a>
+      </p>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Historial del proceso</h2>
+      <ul>
+        <li>{{ candidato.creado_en|date:"d/m/Y H:i" }} · Postulación recibida</li>
+        {% for registro in candidato.historial.all %}
+          <li>{{ registro.creado_en|date:"d/m/Y H:i" }} · {{ registro.etiqueta }}
+            {% if registro.usuario %}({{ registro.usuario.nombre_completo }}){% endif %}
+            {% if registro.nota %}<br><em>{{ registro.nota }}</em>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Notificaciones enviadas</h2>
+      <ul>
+        {% for notificacion in candidato.notificaciones.all %}
+          <li>{{ notificacion.creado_en|date:"d/m/Y H:i" }} · {{ notificacion.asunto }}
+            ({{ notificacion.destinatario }})</li>
+        {% empty %}
+          <li>Sin notificaciones registradas.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <aside>
+    <form class="tarjeta" method="post" action="{% url 'postulaciones:cambiar_estado' candidato.pk %}">
+      {% csrf_token %}
+      <h2>Cambiar estado</h2>
+      {% include "_formulario.html" with formulario=formulario_estado %}
+      <button type="submit">Guardar estado</button>
+    </form>
+
+    <form class="tarjeta" method="post" action="{% url 'postulaciones:agendar_entrevista' candidato.pk %}">
+      {% csrf_token %}
+      <h2>Agendar entrevista</h2>
+      {% include "_formulario.html" with formulario=formulario_entrevista %}
+      <button type="submit">Agendar y notificar</button>
+    </form>
+
+    {% if candidato.entrevista_vigente %}
+      <div class="tarjeta">
+        <h2>Entrevista agendada</h2>
+        <p>{{ candidato.entrevista_vigente.fecha_local|date:"l d/m/Y" }} a las
+        {{ candidato.entrevista_vigente.fecha_local|time:"h:i A" }} (hora de Colombia)</p>
+        <p>{{ candidato.entrevista_vigente.lugar }}
+        ({{ candidato.entrevista_vigente.get_modalidad_display }})</p>
+      </div>
+    {% endif %}
+  </aside>
+</div>
+<p><a href="{% url 'postulaciones:candidatos' %}">Volver a la bandeja</a></p>
+{% endblock %}

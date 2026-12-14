@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios · TalentoLink{% endblock %}
+{% block contenido %}
+<h1>Usuarios y roles</h1>
+<p class="acciones"><a class="boton" href="{% url 'cuentas:crear_usuario' %}">Agregar usuario</a></p>
+<div class="tarjeta tabla-envoltura">
+  <table>
+    <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acción</th></tr></thead>
+    <tbody>
+      {% for usuario in usuarios %}
+        <tr>
+          <td>{{ usuario.nombre_completo }}</td>
+          <td>{{ usuario.correo }}</td>
+          <td>{{ usuario.get_rol_display }}</td>
+          <td>{% if usuario.activo %}Activo{% else %}Inactivo{% endif %}</td>
+          <td>
+            {% if usuario != user %}
+              <form method="post" action="{% url 'cuentas:cambiar_estado_usuario' usuario.pk %}">
+                {% csrf_token %}
+                <button class="boton {% if usuario.activo %}peligro{% else %}secundario{% endif %}" type="submit">
+                  {% if usuario.activo %}Quitar acceso{% else %}Activar{% endif %}
+                </button>
+              </form>
+            {% else %}<em>Usuario actual</em>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

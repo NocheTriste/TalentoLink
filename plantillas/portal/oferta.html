@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}{{ oferta.titulo }} · TalentoLink{% endblock %}
+{% block contenido %}
+<div class="dos-columnas">
+  <div>
+    <h1>{{ oferta.titulo }}</h1>
+    <p>{{ oferta.empresa.nombre }} · {{ oferta.ciudad }} · {{ oferta.get_modalidad_display }}</p>
+    <div class="tarjeta">
+      <h2>Descripción del cargo</h2>
+      <p>{{ oferta.descripcion|linebreaks }}</p>
+      {% if oferta.requisitos %}
+        <h2>Requisitos</h2>
+        <p>{{ oferta.requisitos|linebreaks }}</p>
+      {% endif %}
+      <ul>
+        <li>Experiencia mínima: {{ oferta.experiencia_minima }} año{{ oferta.experiencia_minima|pluralize }}</li>
+        <li>Nivel de estudios: {{ oferta.get_nivel_estudios_display }}</li>
+        <li>Tipo de contrato: {{ oferta.get_tipo_contrato_display }}</li>
+        <li>Salario: {{ oferta.rango_salarial }}</li>
+        <li>Cupos: {{ oferta.cupos }}</li>
+      </ul>
+    </div>
+
+    <h2 id="postularme">Formulario de postulación</h2>
+    <form class="tarjeta" method="post"
+          action="{% url 'postulaciones:postularse' oferta.slug %}"
+          enctype="multipart/form-data">
+      {% csrf_token %}
+      {% include "_formulario.html" with formulario=formulario %}
+      <button type="submit">Enviar mi postulación</button>
+    </form>
+  </div>
+
+  <aside class="tarjeta">
+    <h2>Aviso de privacidad</h2>
+    <p>Los datos que suministre serán tratados por {{ oferta.empresa.nombre }} con la
+    finalidad exclusiva de adelantar el proceso de selección, conforme a la Ley 1581 de
+    2012 y al Decreto 1377 de 2013.</p>
+    <p>Usted puede conocer, actualizar, rectificar o solicitar la supresión de sus datos
+    escribiendo a {{ oferta.empresa.correo_contacto }}.</p>
+    <p><strong>Versión de la política:</strong> {{ politica_version }}</p>
+    <p>La hoja de vida debe ser un archivo PDF de máximo 2 MB.</p>
+  </aside>
+</div>
+{% endblock %}
